@@ -16,8 +16,37 @@
 \usepackage{color}
 \usepackage{graphicx}
 \usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tabularx}
 \usepackage[brazilian,hyperpageref]{backref}
 \usepackage[alf]{abntex2cite}
+
+% 1. Mesma família tipográfica (serifada) para títulos e corpo do texto
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXpartfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsubsectionfont}{\rmfamily}
+\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\itshape}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\rmfamily\itshape}
+
+% 2. Tamanho 12pt (\normalsize) obrigatório para todas as seções (NBR 6024)
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXpartfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+
+% 3. Alinhamento tipográfico do Sumário com as seções do texto (NBR 6027)
+\renewcommand{\cftchapterfont}{\rmfamily\bfseries}
+\renewcommand{\cftsectionfont}{\rmfamily\bfseries}
+\renewcommand{\cftsubsectionfont}{\rmfamily}
+\renewcommand{\cftsubsubsectionfont}{\rmfamily\itshape}
+\renewcommand{\cftparagraphfont}{\rmfamily\itshape}
+
+% 4. Mantém links/URLs na mesma fonte do texto (evita troca para monoespaçada)
+\urlstyle{same}
 
 % Configurações de Capa e Folha de Rosto
 \titulo{Inkdroid: Repurposing de tablets legados via debloat automatizado para leitura focada}
@@ -40,14 +69,14 @@
     linkcolor=black,
     citecolor=black,
     filecolor=black,
-    urlcolor=blue,
+    urlcolor=black,
     bookmarksdepth=4
 }
 \makeatother
 
 % Ajustes do layout ABNT
-\setlength{\parindent}{1.3cm}
-\setlength{\parskip}{0.2cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0cm}
 
 % Ajuste de espaçamento vertical no Sumário para eliminar sobreposições visuais
 \setlength{\cftbeforechapterskip}{0.7em plus 1pt}
@@ -61,17 +90,27 @@
 \frenchspacing
 
 % --- ELEMENTOS PRÉ-TEXTUAIS ---
-\imprimircapa
+% Capa 
+\begin{titlingpage}
+  \begin{center}
+    \textbf{\MakeUppercase{\imprimirautor}}
+    \vfill
+    \textbf \imprimirtitulo
+    \vfill
+    \imprimirlocal\\
+    \imprimirdata
+  \end{center}
+\end{titlingpage}
 
 % Ajuste pontual para imprimir o curso na folha de rosto
 \makeatletter
 \begin{cleardoublepage}
   \thispagestyle{empty}
   \begin{center}
-    {\ABNTEXchapterfont\large\imprimirautor}
+  \textbf{\MakeUppercase{\imprimirautor}}
     \vfill
     \begin{center}
-        {\ABNTEXchapterfont\bfseries\Large\imprimirtitulo}
+      \textbf{\imprimirtitulo}
     \end{center}
     \vfill
         \hspace{.45\textwidth}
@@ -84,8 +123,8 @@
         \end{minipage}
     
     \vfill
-    {\large\imprimirlocal}\\
-    {\large Ano \imprimirdata}
+    \imprimirlocal\\
+    \imprimirdata
 \end{center}
 \end{cleardoublepage}
 \makeatother
@@ -95,6 +134,7 @@
 \setlength{\absparsep}{18pt}
 
 \begin{agradecimentos}
+
 \noindent{Agradeço em primeiro lugar ao meu orientador, Prof. Gilberto Monteiro, pela paciência, aconselhamentos e suporte que prestou a mim e aos meus colegas, e que permitiram que eu sempre tivesse uma direção e caminho para fazer um bom trabalho.}
 
 \noindent{À minha mãe, Sra. Valdeci, por sempre me apoiar e por ser o alicerce fundamental em todas as etapas, incentivando meus estudos e sempre exigindo que eu desse meu melhor.}
@@ -142,10 +182,10 @@ This research analyzes the impact of linear consumption patterns in the mobile h
 \textual
 
 \chapter{INTRODUÇÃO}
-A crise ambiental contemporânea é considerada por muitos o problema de maior relevância da atualidade, sendo esta muito impulsionada pelo atual padrão de consumo linear da indústria no geral. Esse padrão se mostra ainda mais forte no contexto de \textit{hardware mobile}, que é renovado a cada ano, prometendo grandes mudanças, deixando em pouco tempo aparelhos funcionais obsoletos ou ''artificialmente incapazes''. \citeonline{parnas1994} diz que esse efeito está fundamentalmente ligado ao que ele chama de \textit{software aging}, no qual, à medida que as aplicações se atualizam, elas exigem cada vez mais do hardware, ainda que o mesmo seja perfeitamente capaz, tornando o software um ''fardo oneroso''. Essa prática impulsiona o aumento da geração de resíduos sólidos, em especial o lixo eletroeletrônico, que possui metais pesados de difícil decomposição. Segundo o relatório \textit{The Global E-waste Monitor} \cite{balde2024}, a geração de lixo eletrônico, estimada em 62 bilhões de kg no ano de 2022, cresce cinco vezes mais do que a reciclagem documentada, com apenas 22,3\% dos resíduos coletados adequadamente em 2022.
+A crise ambiental contemporânea é considerada por muitos o problema de maior relevância da atualidade, sendo esta muito impulsionada pelo atual padrão de consumo linear da indústria no geral. Esse padrão se mostra ainda mais forte no contexto de \textit{hardware mobile}, que é renovado a cada ano, prometendo grandes mudanças, deixando em pouco tempo aparelhos funcionais obsoletos ou ``artificialmente incapazes''. \citeonline{parnas1994} diz que esse efeito está fundamentalmente ligado ao que ele chama de \textit{software aging}, no qual, à medida que as aplicações se atualizam, elas exigem cada vez mais do hardware, ainda que o mesmo seja perfeitamente capaz, tornando o software um ``fardo oneroso''. Essa prática impulsiona o aumento da geração de resíduos sólidos, em especial o lixo eletroeletrônico, que possui metais pesados de difícil decomposição. Segundo o relatório \textit{The Global E-waste Monitor} \cite{balde2024}, a geração de lixo eletrônico, estimada em 62 bilhões de kg no ano de 2022, cresce cinco vezes mais do que a reciclagem documentada, com apenas 22,3\% dos resíduos coletados adequadamente em 2022.
 
 \section{Problema de Pesquisa}
-A ''incapacidade artificial'' nos dispositivos móveis é impulsionada pelo \textit{overhead} de processamento do \textit{Google Mobile Services} (GMS), pela evolução das camadas de \textit{runtime} (ART) e pelas atualizações do sistema que vêm perfeitamente otimizadas para o hardware de última geração, mas com grandes falhas de otimização para os mais antigos. Isso deixa dispositivos com hardware perfeitamente funcional, freados pelo software.
+A ``incapacidade artificial'' nos dispositivos móveis é impulsionada pelo \textit{overhead} de processamento do \textit{Google Mobile Services} (GMS), pela evolução das camadas de \textit{runtime} (ART) e pelas atualizações do sistema que vêm perfeitamente otimizadas para o hardware de última geração, mas com grandes falhas de otimização para os mais antigos. Isso deixa dispositivos com hardware perfeitamente funcional, freados pelo software.
 \section{Objetivos}
 A presente pesquisa tem por objetivo o desenvolvimento de uma solução de software que combine preservação ambiental e saúde digital por meio do \textit{repurposing} de tablets Android em \textit{e-readers}, dando um novo significado funcional para dispositivos obsoletos. Em específico, o tablet Multilaser M8 4G distribuído pelas escolas da rede pública estadual da Bahia.
 
@@ -181,12 +221,12 @@ Em termos funcionais, o ADB opera em uma arquitetura de cliente-servidor \cite{t
 
 No entanto, por conceder acesso ao \textit{shell} \textit{Unix}\footnote{Unix foi um dos primeiros e mais importantes sistemas operacionais, estabelecendo padrões usados até hoje inclusive no Android, Linux e macOS.} do celular, a abertura desse protocolo pode se tornar um vetor de invasão preocupante sem as devidas proteções. Para mitigar tais riscos, o sistema Android implementa medidas de segurança rigorosas fundamentadas em permissões de usuário, \textit{sandboxes} e na autenticação por chaves de criptografia assimétrica RSA. No ecossistema Android, cada um dos aplicativos roda em um ambiente isolado e tem um identificador de usuário único e exclusivo (UID) com permissões diferentes. Isso garante que, por padrão, nenhum programa tenha acesso a dados dos outros, nem ao sistema. Embora o Android, diferente de outros sistemas, não disponibilize um usuário root (administrador) por padrão, os comandos do ADB são executados por um usuário especial com permissões elevadas chamado \texttt{shell}. Esse usuário pode gerenciar permissões de outros, ler \textit{logs}\footnote{Logs são registros do que acontece em tempo de execução de uma aplicação, usados para monitoramento e diagnósticos.} de sistema, alterar configurações internas e desinstalar e instalar programas.
 
-Para mitigar acessos não autorizados a esse usuário privilegiado, o protocolo utiliza a criptografia assimétrica. Até a versão 4.2.2 do Android, bastava ativar a depuração e qualquer máquina poderia executar comandos no \textit{shell}, criando uma vulnerabilidade como a adulteração de aparelhos furtados ou ataques por meio de estações de carregamento maliciosas (\textit{juice jacking}) em locais públicos. Para corrigir isso, o Google implementou uma autenticação por chave RSA, que funciona com uma chave pública (\texttt{adbkey.pub}) e uma privada (\texttt{adbkey}). Quando se conecta um computador, o dispositivo solicita autorização e, ao selecionar ''Sempre permitir a partir deste computador'', uma cópia da chave pública é salva no celular para validar as conexões futuras e garantir a integridade da automação sem violar os protocolos de segurança nativos do sistema. 
+Para mitigar acessos não autorizados a esse usuário privilegiado, o protocolo utiliza a criptografia assimétrica. Até a versão 4.2.2 do Android, bastava ativar a depuração e qualquer máquina poderia executar comandos no \textit{shell}, criando uma vulnerabilidade como a adulteração de aparelhos furtados ou ataques por meio de estações de carregamento maliciosas (\textit{juice jacking}) em locais públicos. Para corrigir isso, o Google implementou uma autenticação por chave RSA, que funciona com uma chave pública (\texttt{adbkey.pub}) e uma privada (\texttt{adbkey}). Quando se conecta um computador, o dispositivo solicita autorização e, ao selecionar ``Sempre permitir a partir deste computador'', uma cópia da chave pública é salva no celular para validar as conexões futuras e garantir a integridade da automação sem violar os protocolos de segurança nativos do sistema. 
 
 \subsection{Lógica de Automação e Processamento de Bloatwares}
 Consolidados o ambiente de desenvolvimento e o repositório Git, o desenvolvimento da automação inicia-se através de uma verificação inteligente dos aparelhos servidores conectados. Essa medida visa assegurar que o \textit{script} execute apenas quando houver exatamente um tablet conectado ao barramento USB, evitando possíveis conflitos entre os comandos, assim como previne que a automação rode sem nenhum dispositivo conectado.
 
-Validada a conexão, a próxima fase seria a desoneração do sistema via remoção de softwares prescindíveis (\textit{debloat}). A desinstalação de pacotes do dispositivo não se restringe a uma otimização superficial, mas constitui uma estratégia para conter o envelhecimento de software (\textit{software aging}). Conforme fundamentado por Parnas \cite{parnas1994}, o envelhecimento de software ocorre quando o programa se torna um ''fardo oneroso'' devido ao acúmulo de atualizações e serviços contínuos, esses que são voltados para o hardware mais novo, mas também são empurrados para o dispositivo legado, demandando ainda mais recursos computacionais. Ao eliminar o excesso de processos, a automação restaura a fluidez do aparelho e diminui os agentes de distração, permitindo que a execução de tarefas simples como a leitura seja mais confortável e, principalmente, conveniente. 
+Validada a conexão, a próxima fase seria a desoneração do sistema via remoção de softwares prescindíveis (\textit{debloat}). A desinstalação de pacotes do dispositivo não se restringe a uma otimização superficial, mas constitui uma estratégia para conter o envelhecimento de software (\textit{software aging}). Conforme fundamentado por Parnas \cite{parnas1994}, o envelhecimento de software ocorre quando o programa se torna um ``fardo oneroso'' devido ao acúmulo de atualizações e serviços contínuos, esses que são voltados para o hardware mais novo, mas também são empurrados para o dispositivo legado, demandando ainda mais recursos computacionais. Ao eliminar o excesso de processos, a automação restaura a fluidez do aparelho e diminui os agentes de distração, permitindo que a execução de tarefas simples como a leitura seja mais confortável e, principalmente, conveniente. 
 
 Para estruturar o \textit{debloat} sem poluir o código principal com chamadas maçantes, foi adotada uma abordagem declarativa baseada no arquivo de configuração \texttt{blacklist.json}. Esse arquivo lista os nomes exatos de pacotes de redes sociais, ferramentas do \textit{Google Mobile Services} e demais \textit{bloatwares} identificados como prejudiciais ao foco ou ao desempenho do sistema. A escolha da remoção do GMS fundamenta-se na eficiência energética: estudos de mapeamento sistemático indicam que aplicativos e serviços que operam em segundo plano são os principais responsáveis pela drenagem de energia em dispositivos Android \cite{monteiro2023}. A eliminação desse tipo de tarefa previne que o dispositivo acorde da hibernação por motivos irrelevantes, maximizando a autonomia em \textit{idle}.
 
@@ -208,15 +248,15 @@ Segundo \cite{tanenbaum2016}, sistemas operacionais foram criados tendo como pri
 
 Para entendermos como se dá o funcionamento dessas abstrações do sistema Android, vamos usar um exemplo simples. Imagine que um desenvolvedor quer que seu aplicativo reproduza um efeito sonoro simples; se ele fizesse isso sem utilizar nenhuma abstração, precisaria lidar com diferenças entre vários dispositivos de som diretamente em seu código, mas usando a API do Android, tudo o que precisa fazer é solicitar a reprodução do arquivo de áudio ao sistema operacional. Essa instrução então passa por todas as camadas até chegar finalmente ao hardware e reproduzir o som de fato.
 
-O primeiro lugar por onde essa instrução passa é na Java API; aqui é onde o sistema vai validar várias informações antes de iniciar o processo pesado, fazendo perguntas como: ''todos os serviços do sistema de som foram iniciados corretamente?''. Depois, essa requisição passa pela JNI (\textit{Java Native Interface}) que vai instanciar uma classe do cliente de áudio (\texttt{audioserver}), que é o \textit{daemon} responsável por gerenciar serviços de áudio \cite{android2025, aosp2024}.
+O primeiro lugar por onde essa instrução passa é na Java API; aqui é onde o sistema vai validar várias informações antes de iniciar o processo pesado, fazendo perguntas como: ``todos os serviços do sistema de som foram iniciados corretamente?''. Depois, essa requisição passa pela JNI (\textit{Java Native Interface}) que vai instanciar uma classe do cliente de áudio (\texttt{audioserver}), que é o \textit{daemon} responsável por gerenciar serviços de áudio \cite{android2025, aosp2024}.
 
-O conceito de ''classe'' não vem ao caso agora, mas nessa situação, você pode pensar nela como uma abstração para tarefas que o \texttt{audioserver} vai executar. Através dela, componentes que rodam em Java ou Kotlin podem interagir com esse processo, que roda em C++ (linguagem usada na maioria dos \textit{daemons} do Android); sendo assim, é como se cada tarefa do \textit{daemon} com a qual componentes do ART ou JVM precisam interagir tivesse sua representação em uma classe.
+O conceito de ``classe'' não vem ao caso agora, mas nessa situação, você pode pensar nela como uma abstração para tarefas que o \texttt{audioserver} vai executar. Através dela, componentes que rodam em Java ou Kotlin podem interagir com esse processo, que roda em C++ (linguagem usada na maioria dos \textit{daemons} do Android); sendo assim, é como se cada tarefa do \textit{daemon} com a qual componentes do ART ou JVM precisam interagir tivesse sua representação em uma classe.
 
 Agora a situação é: o \textit{daemon} já sabe da intenção do aplicativo de reproduzir um som, e a responsabilidade dele é preparar tudo o que for necessário para reproduzi-lo. Uma série de outros processos mais específicos e técnicos acontecem nesse meio tempo, então vamos focar apenas nos que são relevantes para a natureza do InkDroid. Dentre eles, o primeiro é a validação de estado do aparelho.
 
 O \textit{daemon} é um serviço de sistema e, como o padrão de segurança do Android é isolar os processos em \textit{sandbox}, ele roda em uma parte do sistema chamada \textit{Daemon Space} que não consegue acessar diretamente o chamado \textit{User Space}, onde estão as informações de estado. Por conta desse isolamento, o \texttt{audioserver} precisa fazer uma requisição IPC via Binder, o barramento nativo de IPC do Android, que empacota e envia a mensagem para o AudioService, módulo de áudio que roda no \textit{User Space} \cite{aosp2024}.
 
-O AudioService é o componente que controla configurações como o volume definido pelo usuário, o modo silencioso, qual aplicativo detém o ''\textit{Audio Focus}'', quem possui permissão para reproduzir áudio e outros parâmetros. O \texttt{audioserver} recebe a resposta e imediatamente a submete às suas próprias políticas e regras, que comparam as informações do \textit{User Space} com o estado dos conectores físicos e determinam a rota que os dados vão fazer até o alto-falante.
+O AudioService é o componente que controla configurações como o volume definido pelo usuário, o modo silencioso, qual aplicativo detém o ``\textit{Audio Focus}'', quem possui permissão para reproduzir áudio e outros parâmetros. O \texttt{audioserver} recebe a resposta e imediatamente a submete às suas próprias políticas e regras, que comparam as informações do \textit{User Space} com o estado dos conectores físicos e determinam a rota que os dados vão fazer até o alto-falante.
 
 Depois dessa validação, vem a preparação do dado. No exemplo atual, isso significa preparar o arquivo MP3, que usa técnicas de compressão de dados e por isso não pode ser reproduzido diretamente, necessitando de uma decodificação. Isso é feito através do motor de mídia Stagefright/Codec2, transformando o arquivo MP3 em um PCM (\textit{Pulse Code Modulation}), formato que armazena a posição da membrana do alto-falante para cada milissegundo do áudio. É o movimento dessa membrana que cria as ondas sonoras.
 
@@ -245,9 +285,9 @@ Adicionalmente, a emissão contínua de luz azul em telas retroiluminadas afeta 
 Painéis \textit{e-ink} minimizam esses efeitos por operarem de forma puramente reflexiva, aproveitando a luz ambiente e apresentando taxas de atualização estáticas que reduzem o esforço de acomodação visual. Embora um painel LCD convencional não possa alterar sua constituição física, \citeonline{benedetto2013} demonstra que a fadiga visual em telas LCD pode ser significativamente atenuada via software por meio do controle de brilho, ampliação do contraste tipográfico e supressão da saturação de cores. Com base nessas premissas, o InkDroid implementa intervenções ergonômicas estruturadas no \texttt{settings.db}:
 
 \begin{enumerate}
-  \item \textbf{Movimentos e Animações:} Um dos fatores primordiais para a ergonomia do \textit{e-ink} reside na ausência de transições dinâmicas contínuas. No sistema Android, as animações de interface aumentam o \textit{overhead} computacional e geram distrações visuais. Por meio das chaves documentadas pelo AOSP \cite{android2025}, a automação suprime todas as animações globais atribuindo valor 0 a \texttt{window\_animation\_scale}, \texttt{transition\_animation\_scale} e \texttt{animator\_duration\_scale} na tabela ''global''. Além disso, a taxa de atualização gráfica do painel é fixada em 30~Hz via \textit{SurfaceFlinger}, reduzindo o consumo de energia da GPU e estabilizando a exibição.
+  \item \textbf{Movimentos e Animações:} Um dos fatores primordiais para a ergonomia do \textit{e-ink} reside na ausência de transições dinâmicas contínuas. No sistema Android, as animações de interface aumentam o \textit{overhead} computacional e geram distrações visuais. Por meio das chaves documentadas pelo AOSP \cite{android2025}, a automação suprime todas as animações globais atribuindo valor 0 a \texttt{window\_animation\_scale}, \texttt{transition\_animation\_scale} e \texttt{animator\_duration\_scale} na tabela ``global''. Além disso, a taxa de atualização gráfica do painel é fixada em 30~Hz via \textit{SurfaceFlinger}, reduzindo o consumo de energia da GPU e estabilizando a exibição.
 
-  \item \textbf{Cores e Conforto Visual:} Com a supressão de animações, a mitigação visual concentra-se na temperatura e saturação luminosa. O InkDroid oferece dois perfis de exibição: o perfil monocromático, que ativa a matriz de acessibilidade daltonizadora em escala de cinza para neutralizar estímulos cromáticos; e o perfil de filtro de luz azul, que atenua os comprimentos de onda de alta energia. Em paralelo, realizam-se ajustes de densidade de pixels (DPI) na tabela ''secure'' para otimizar o conforto na leitura de fontes tipográficas.
+  \item \textbf{Cores e Conforto Visual:} Com a supressão de animações, a mitigação visual concentra-se na temperatura e saturação luminosa. O InkDroid oferece dois perfis de exibição: o perfil monocromático, que ativa a matriz de acessibilidade daltonizadora em escala de cinza para neutralizar estímulos cromáticos; e o perfil de filtro de luz azul, que atenua os comprimentos de onda de alta energia. Em paralelo, realizam-se ajustes de densidade de pixels (DPI) na tabela ``secure'' para otimizar o conforto na leitura de fontes tipográficas.
 \end{enumerate}
 
 Essas configurações transformam a experiência de leitura no tablet, proporcionando conforto visual substancialmente superior ao padrão de fábrica, além de minimizar travamentos e reduzir o consumo de bateria.
@@ -328,7 +368,7 @@ O utilitário \texttt{fetchbook} atua como a camada de aquisição de conteúdo 
 
 A Tabela~\ref{tab:arquitetura} resume a transição de arquitetura implementada na ferramenta para garantir alta disponibilidade:
 
-\begin{table}[h!]
+\begin{table}[H]
     \centering
     \caption{Comparativo Arquitetural entre a Versão Legada e a Nova Abordagem Multicamada}
     \label{tab:arquitetura}
@@ -344,9 +384,10 @@ A Tabela~\ref{tab:arquitetura} resume a transição de arquitetura implementada 
         Tratamento de Desafios & Falha genérica em bloqueios de borda & Redirecionamento a APIs públicas e protocolos P2P \\
         \bottomrule
     \end{tabularx}
+    \fonte{Elaborado pelo autor (2026)}
 \end{table}
 
-\subsubsection{Arquitetura Multicamada de Busca}
+\subsection{Arquitetura Multicamada de Busca}
 
 Para assegurar o provimento contínuo de dados sem interrupções, o novo \texttt{fetchbook} estrutura a busca em três níveis hierárquicos de alta resiliência:
 
@@ -361,6 +402,7 @@ Para assegurar o provimento contínuo de dados sem interrupções, o novo \textt
   \includegraphics[width=0.8\textwidth]{assets/fluxgram.jpg}
   \caption{Fluxo condicional de resiliência e \textit{fallback} executado pelo utilitário \texttt{fetchbook}.}
   \label{fig:fluxogram-fetch}
+  \fonte{Elaborado pelo autor (2026)}
 \end{figure}
 
 \subsubsection{Integração Híbrida Bash-Python}
@@ -418,7 +460,7 @@ O que também pode ser implementado é o uso do módulo de customização de \te
 
 \chapter{CONSIDERAÇÕES FINAIS}
 
-O desenvolvimento do InkDroid comprovou a viabilidade técnica de reutilizar dispositivos móveis considerados obsoletos através de intervenções conscientes de engenharia de software. Ao atuar sobre o tablet Multilaser M8 4G da rede pública estadual da Bahia, o projeto demonstrou que aparelhos descartados ou retidos na ''hibernação doméstica'' não apresentam incapacidade física real, mas sim uma sobrecarga artificial imposta pelo acúmulo de softwares mal otimizados, serviços de telemetria e interfaces projetadas para capturar compulsivamente a atenção.
+O desenvolvimento do InkDroid comprovou a viabilidade técnica de reutilizar dispositivos móveis considerados obsoletos através de intervenções conscientes de engenharia de software. Ao atuar sobre o tablet Multilaser M8 4G da rede pública estadual da Bahia, o projeto demonstrou que aparelhos descartados ou retidos na ``hibernação doméstica'' não apresentam incapacidade física real, mas sim uma sobrecarga artificial imposta pelo acúmulo de softwares mal otimizados, serviços de telemetria e interfaces projetadas para capturar compulsivamente a atenção.
 
 Os objetivos delineados na pesquisa foram amplamente cumpridos no âmbito das camadas de aplicação e \textit{framework}. A criação de uma interface de linha de comando robusta, orientada a funções e modular permitiu a realização de um \textit{debloat} radical e seguro, a implantação de uma suíte de leitura focada e o ajuste de parâmetros ergonômicos que amenizam os desconfortos visuais característicos da Síndrome da Visão do Computador. Ao mesmo tempo, a pesquisa mapeou as fronteiras e limitações operacionais da plataforma Android, evidenciando as barreiras de privilégios que tornam a automação em nível de Kernel inviável sem concessões ao modelo de segurança e à portabilidade da ferramenta.
 
@@ -478,5 +520,4 @@ chmod +x ./*
 ./ink setup
 \end{verbatim}
 \end{apendicesenv}
-\end{document}
 \end{document}
